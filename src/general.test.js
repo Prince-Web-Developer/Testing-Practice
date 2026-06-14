@@ -1,88 +1,87 @@
 import { capitalize, reverseString, calculator } from ".";
 
-
 describe("capitalize should return a capitalize string", () => {
-    test("capitalize works", () => {
-        expect(capitalize("hello")).toBe("Hello")
-    })
-    test("works with uppercase strings", () => {
-        expect(capitalize("ME")).toBe("Me")
-        expect(capitalize("bYe")).toBe("Bye")
-    })
-})
+  test("capitalize works", () => {
+    expect(capitalize("hello")).toBe("Hello");
+  });
+  test("works with uppercase strings", () => {
+    expect(capitalize("ME")).toBe("Me");
+    expect(capitalize("bYe")).toBe("Bye");
+  });
+});
 
 describe("reverseString reverse a string", () => {
-    test("reverseString works", () => {
-        expect(reverseString("hello")).toBe("olleh")
-        expect(reverseString("hi")).toBe("ih")
-    })
-    test("works with numbers", () => {
-        expect(reverseString("he3llo")).toBe("oll3eh")
-    })
-    test("return one word as it is", () => {
-        expect(reverseString("i")).toBe("i")
-    })
-})
+  test("reverseString works", () => {
+    expect(reverseString("hello")).toBe("olleh");
+    expect(reverseString("hi")).toBe("ih");
+  });
+  test("works with numbers", () => {
+    expect(reverseString("he3llo")).toBe("oll3eh");
+  });
+  test("return one word as it is", () => {
+    expect(reverseString("i")).toBe("i");
+  });
+});
 
 describe("calculator function perform basic operations", () => {
-    describe("add function tests", () => {
-        test("add exists", () => {
-            expect(calculator.add).not.toBeUndefined();
-        })
-        test("adds works", () => {
-            expect(calculator.add(2,3)).toBe(5)
-        })
-        test("adds works with negative numbers", () => {
-            expect(calculator.add(-2,-3)).toBe(-5)
-            expect(calculator.add(-2,3)).toBe(1)
-        })
-    })
-
-    describe("subtract function tests", () => {
-        test("subtract exists", () => {
-          expect(calculator.subtract).not.toBeUndefined();
-        });
-        test("subtract works", () => {
-          expect(calculator.subtract(2, 3)).toBe(-1);
-        });
-        test("subtract works with negative numbers", () => {
-          expect(calculator.subtract(-2, -3)).toBe(1);
-          expect(calculator.subtract(-2, 3)).toBe(-5);
-        });
+  describe("add function tests", () => {
+    test("add exists", () => {
+      expect(calculator.add).not.toBeUndefined();
     });
-
-    describe("divide function tests", () => {
-      test("divide exists", () => {
-        expect(calculator.divide).not.toBeUndefined();
-      });
-      test("divide works", () => {
-          expect(calculator.divide(2, 2)).toBe(1);
-          expect(calculator.divide(2, -1)).toBe(-2);
-      });
-        test("divide throws error when zero is divisor", () => {
-            expect(() => calculator.divide(2, 0)).toThrow(/^Can't divide by zero$/);
-        });
-        test("divide works with floating point numbers", () => {
-            expect(calculator.divide(3, 1.5)).toBe(2)
-            expect(calculator.divide(5, 2)).toBeCloseTo(2.5)
-        })
+    test("adds works", () => {
+      expect(calculator.add(2, 3)).toBe(5);
     });
-
-    describe("multiply function tests", () => {
-      test("multiply exists", () => {
-        expect(calculator.multiply).not.toBeUndefined();
-      });
-      test("multiply works", () => {
-        expect(calculator.multiply(2, 2)).toBe(4);
-        expect(calculator.multiply(2, -1)).toBe(-2);
-      });
-        test("multiply returns zero. when zero is given as argument", () => {
-          expect(calculator.multiply(2,0)).toBe(0)
-          expect(calculator.multiply(0,10)).toBe(0)
-        })
-        test("multiply works with floating point numbers", () => {
-          expect(calculator.multiply(3, 1.5)).toBeCloseTo(4.5);
-          expect(calculator.multiply(5, 7.2)).toBe(36);
-        });
+    test("adds works with negative numbers", () => {
+      expect(calculator.add(-2, -3)).toBe(-5);
+      expect(calculator.add(-2, 3)).toBe(1);
     });
-})
+  });
+
+  describe("subtract function tests", () => {
+    test("subtract exists", () => {
+      expect(calculator.subtract).not.toBeUndefined();
+    });
+    test("subtract works", () => {
+      expect(calculator.subtract(2, 3)).toBe(-1);
+    });
+    test("subtract works with negative numbers", () => {
+      expect(calculator.subtract(-2, -3)).toBe(1);
+      expect(calculator.subtract(-2, 3)).toBe(-5);
+    });
+  });
+
+  describe("divide function tests", () => {
+    test("divide exists", () => {
+      expect(calculator.divide).not.toBeUndefined();
+    });
+    test("divide works", () => {
+      expect(calculator.divide(2, 2)).toBe(1);
+      expect(calculator.divide(2, -1)).toBe(-2);
+    });
+    test("divide throws error when zero is divisor", () => {
+      expect(() => calculator.divide(2, 0)).toThrow(/^Can't divide by zero$/);
+    });
+    test("divide works with floating point numbers", () => {
+      expect(calculator.divide(3, 1.5)).toBe(2);
+      expect(calculator.divide(5, 2)).toBeCloseTo(2.5);
+    });
+  });
+
+  describe("multiply function tests", () => {
+    test("multiply exists", () => {
+      expect(calculator.multiply).not.toBeUndefined();
+    });
+    test("multiply works", () => {
+      expect(calculator.multiply(2, 2)).toBe(4);
+      expect(calculator.multiply(2, -1)).toBe(-2);
+    });
+    test("multiply returns zero. when zero is given as argument", () => {
+      expect(calculator.multiply(2, 0)).toBe(0);
+      expect(calculator.multiply(0, 10)).toBe(0);
+    });
+    test("multiply works with floating point numbers", () => {
+      expect(calculator.multiply(3, 1.5)).toBeCloseTo(4.5);
+      expect(calculator.multiply(5, 7.2)).toBe(36);
+    });
+  });
+});
