@@ -135,28 +135,28 @@ describe("analyzeArray", () => {
       length: anyNumber,
     });
   });
-    test("gives correct output in normal cases", () => {
-        expect(analyzeArray([1, 5, 3, 9])).toStrictEqual({
-          average: 4.5,
-          min: 1,
-          max: 9,
-          length: 4,
-        });
-    })
-    test("round off to one decimal point", () => {
-        expect(analyzeArray([2, 7, 1])).toStrictEqual({
-          average: 3.3,
-          min: 1,
-          max: 7,
-          length: 3,
-        });
-    })
-    test("takes floating numbers", () => {
-      expect(analyzeArray([2.5, 1.5])).toStrictEqual({
-        average: 2,
-        min: 1.5,
-        max: 2.5,
-        length: 2,
-      });
+  test("gives correct output in normal cases", () => {
+    expect(analyzeArray([1, 5, 3, 9])).toStrictEqual({
+      average: 4.5,
+      min: 1,
+      max: 9,
+      length: 4,
     });
+  });
+  test("round off to one decimal point", () => {
+    expect(analyzeArray([2, 7, 1])).toStrictEqual({
+      average: 3.3,
+      min: 1,
+      max: 7,
+      length: 3,
+    });
+  });
+  test("takes floating numbers", () => {
+    expect(analyzeArray([2.5, 1.5])).toStrictEqual({
+      average: 2,
+      min: 1.5,
+      max: 2.5,
+      length: 2,
+    });
+  });
 });
