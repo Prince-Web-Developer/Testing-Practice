@@ -22,4 +22,35 @@ const calculator = {
   },
 };
 
-export { capitalize, reverseString, calculator };
+const caesarCipher = (() => {
+  function caesarCipher({ shift, word }) {
+    shift = makeShiftProper(shift);
+    if (shift === 0 || shift === 26) return word;
+
+    const charArray = word.split("");
+    let newWord = "";
+
+    charArray.forEach((char) => {
+      let code = char.charCodeAt(0);
+      if (code >= 65 && code <= 90) {
+        code = code + shift;
+        code = code > 90 ? code - 26 : code;
+      } else if (code >= 97 && code <= 122) {
+        code = code + shift;
+        code = code > 122 ? code - 26 : code;
+      }
+      newWord += String.fromCharCode(code);
+    });
+
+    return newWord;
+  }
+
+  function makeShiftProper(shift) {
+    if (shift >= 0 && shift <= 26) return shift;
+    return makeShiftProper(shift + (shift < 0 ? 26 : -26));
+  }
+
+  return caesarCipher;
+})();
+
+export { capitalize, reverseString, calculator, caesarCipher };

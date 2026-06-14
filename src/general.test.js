@@ -1,4 +1,4 @@
-import { capitalize, reverseString, calculator } from ".";
+import { capitalize, reverseString, calculator, caesarCipher } from ".";
 
 describe("capitalize should return a capitalize string", () => {
   test("capitalize works", () => {
@@ -83,5 +83,38 @@ describe("calculator function perform basic operations", () => {
       expect(calculator.multiply(3, 1.5)).toBeCloseTo(4.5);
       expect(calculator.multiply(5, 7.2)).toBe(36);
     });
+  });
+});
+
+describe("caesarCipher", () => {
+  test("works in normal cases", () => {
+    expect(caesarCipher({ shift: 4, word: "hello" })).toBe("lipps");
+    expect(caesarCipher({ shift: 1, word: "hi" })).toBe("ij");
+  });
+  test("works when alphabet exceed z", () => {
+    expect(caesarCipher({ shift: 3, word: "xyz" })).toBe("abc");
+    expect(caesarCipher({ shift: 10, word: "js" })).toBe("tc");
+  });
+  test("maintain case", () => {
+    expect(caesarCipher({ shift: 9, word: "PhD" })).toBe("YqM");
+  });
+  test("ignore punctuation, spaces, and other non-alphabetical characters", () => {
+    expect(caesarCipher({ shift: 1, word: "hello, world!" })).toBe(
+      "ifmmp, xpsme!",
+    );
+    expect(caesarCipher({ shift: 1, word: "here's comes the $$$" })).toBe(
+      "ifsf't dpnft uif $$$",
+    );
+  });
+  test("works with negative shift", () => {
+    expect(caesarCipher({ shift: -1, word: "Hello World" })).toBe(
+      "Gdkkn Vnqkc",
+    );
+  });
+  test("shifts zero character when shift is zero", () => {
+    expect(caesarCipher({ shift: 0, word: "Hello World" })).toBe("Hello World");
+  });
+  test("works with shift more than 26", () => {
+    expect(caesarCipher({ shift: 52, word: "end" })).toBe("end");
   });
 });
