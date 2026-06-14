@@ -1,4 +1,10 @@
-import { capitalize, reverseString, calculator, caesarCipher } from ".";
+import {
+  capitalize,
+  reverseString,
+  calculator,
+  caesarCipher,
+  analyzeArray,
+} from ".";
 
 describe("capitalize should return a capitalize string", () => {
   test("capitalize works", () => {
@@ -117,4 +123,40 @@ describe("caesarCipher", () => {
   test("works with shift more than 26", () => {
     expect(caesarCipher({ shift: 52, word: "end" })).toBe("end");
   });
+});
+
+describe("analyzeArray", () => {
+  const anyNumber = expect.any(Number);
+  test("returns a object with desire fields", () => {
+    expect(analyzeArray([1, 2])).toMatchObject({
+      average: anyNumber,
+      min: anyNumber,
+      max: anyNumber,
+      length: anyNumber,
+    });
+  });
+    test("gives correct output in normal cases", () => {
+        expect(analyzeArray([1, 5, 3, 9])).toStrictEqual({
+          average: 4.5,
+          min: 1,
+          max: 9,
+          length: 4,
+        });
+    })
+    test("round off to one decimal point", () => {
+        expect(analyzeArray([2, 7, 1])).toStrictEqual({
+          average: 3.3,
+          min: 1,
+          max: 7,
+          length: 3,
+        });
+    })
+    test("takes floating numbers", () => {
+      expect(analyzeArray([2.5, 1.5])).toStrictEqual({
+        average: 2,
+        min: 1.5,
+        max: 2.5,
+        length: 2,
+      });
+    });
 });

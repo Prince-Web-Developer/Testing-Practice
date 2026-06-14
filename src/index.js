@@ -53,4 +53,33 @@ const caesarCipher = (() => {
   return caesarCipher;
 })();
 
-export { capitalize, reverseString, calculator, caesarCipher };
+
+
+
+
+
+
+function analyzeArray(array) {
+    const sum = array.reduce((prev, curr) => {
+        return prev + (typeof(curr) == "number" ? curr : 0)
+    }, 0)
+    const length = array.length;
+    const average = +((sum / length).toFixed(1));
+    array.sort((a, b) => a - b)
+    return {
+        average:average,
+        length: length,
+        min: array[0],
+        max: array[length-1]
+    }
+    
+}
+
+
+
+
+
+
+
+
+export { capitalize, reverseString, calculator, caesarCipher, analyzeArray };
